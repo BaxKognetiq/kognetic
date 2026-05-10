@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kognetic — Agencia de Inteligencia Artificial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:   #2563EB;
+      --blue2:  #3B82F6;
+      --glow:   rgba(37, 99, 235, 0.35);
+      --black:  #050810;
+      --dark:   #080E1A;
+      --card:   #0D1525;
+      --border: rgba(37, 99, 235, 0.15);
+      --white:  #ffffff;
+      --grey:   #6B7280;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Navbar ── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 22px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, padding 0.4s;
+    }
+
+    #navbar.scrolled {
+      background: rgba(5, 8, 16, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 14px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--blue2); }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--blue) !important;
+      color: var(--white) !important;
+      padding: 10px 22px;
+      border-radius: 6px;
+      transition: background 0.2s !important, box-shadow 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--blue2) !important;
+      box-shadow: 0 0 24px var(--glow) !important;
+    }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+
+    /* ── Hero ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 75% 60% at 50% 40%, rgba(37,99,235,0.22) 0%, transparent 70%),
+        radial-gradient(ellipse 35% 35% at 85% 80%, rgba(59,130,246,0.1) 0%, transparent 60%),
+        var(--black);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(37,99,235,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.07) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 0%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 0%, transparent 100%);
+    }
+
+    .nodes { position: absolute; inset: 0; pointer-events: none; }
+
+    .node {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--blue2);
+      animation: floatNode linear infinite;
+    }
+
+    @keyframes floatNode {
+      0%   { transform: translateY(0) scale(1);   opacity: 0.3; }
+      50%  { transform: translateY(-22px) scale(1.4); opacity: 0.7; }
+      100% { transform: translateY(0) scale(1);   opacity: 0.3; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue2);
+      background: rgba(37,99,235,0.1);
+      border: 1px solid rgba(37,99,235,0.38);
+      padding: 7px 20px;
+      border-radius: 20px;
+      margin-bottom: 36px;
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 8.5vw, 7rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue2) 60%, #60A5FA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      margin-top: 30px;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      max-width: 580px;
+      margin-inline: auto;
+      line-height: 1.7;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s 0.7s forwards;
+    }
+
+    .hero-btns {
+      margin-top: 48px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s 0.9s forwards;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 17px 38px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue2);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(37,99,235,0.45);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.22);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 17px 38px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--blue2);
+      background: rgba(37,99,235,0.1);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeIn 1s 1.5s forwards;
+    }
+
+    .hero-scroll-hint span {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(37,99,235,0.7), transparent);
+      animation: scrollPulse 1.8s infinite;
+    }
+
+    /* ── Generic section ── */
+    section { padding: 120px 48px; }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue2);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .section-desc {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: var(--grey);
+      line-height: 1.75;
+      max-width: 580px;
+    }
+
+    /* ── About ── */
+    #about {
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+      height: 520px;
+    }
+
+    .circuit-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(37,99,235,0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.09) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .about-icon-big {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 24px rgba(37,99,235,0.5)); transform: scale(1); }
+      50%       { filter: drop-shadow(0 0 56px rgba(59,130,246,0.9)); transform: scale(1.05); }
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: linear-gradient(135deg, var(--blue) 0%, #1D4ED8 100%);
+      padding: 14px 22px;
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(37,99,235,0.45);
+    }
+
+    .about-badge p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .about-badge strong {
+      font-size: 1.1rem;
+      font-weight: 900;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .about-text { display: flex; flex-direction: column; gap: 36px; }
+
+    .about-pillars { display: flex; flex-direction: column; gap: 22px; }
+
+    .pillar { display: flex; gap: 18px; align-items: flex-start; }
+
+    .pillar-icon {
+      width: 46px; height: 46px; min-width: 46px;
+      background: rgba(37,99,235,0.1);
+      border: 1px solid rgba(37,99,235,0.28);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .pillar-body h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .pillar-body p { font-size: 0.88rem; color: var(--grey); line-height: 1.65; }
+
+    /* ── Stats ── */
+    #stats {
+      background: linear-gradient(135deg, #080E1A 0%, #0A1628 50%, #080E1A 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 48px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 900;
+      display: block;
+      background: linear-gradient(135deg, #fff 0%, var(--blue2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--grey);
+      display: block;
+    }
+
+    /* ── Services ── */
+    #services {
+      background: var(--black);
+      text-align: center;
+    }
+
+    #services .section-desc { margin-inline: auto; }
+
+    .cards-grid {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 32px;
+      text-align: left;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(37,99,235,0.4);
+      box-shadow: 0 28px 56px rgba(0,0,16,0.7), 0 0 0 1px rgba(37,99,235,0.08);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 56px; height: 56px;
+      background: rgba(37,99,235,0.1);
+      border: 1px solid rgba(37,99,235,0.28);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .card p { font-size: 0.9rem; color: var(--grey); line-height: 1.7; }
+
+    .card-link {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue2);
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+
+    .card-link:hover { gap: 14px; }
+
+    .card-cta {
+      background: linear-gradient(135deg, rgba(37,99,235,0.14) 0%, rgba(37,99,235,0.05) 100%);
+      border-color: rgba(37,99,235,0.38) !important;
+    }
+
+    .card-cta .card-icon {
+      background: rgba(37,99,235,0.22);
+      border-color: rgba(37,99,235,0.45);
+    }
+
+    /* ── Process ── */
+    #process { background: var(--dark); }
+
+    .process-steps {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .process-step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 44px 28px;
+      transition: background 0.3s;
+      position: relative;
+    }
+
+    .process-step:first-child { border-radius: 14px 0 0 14px; }
+    .process-step:last-child  { border-radius: 0 14px 14px 0; }
+    .process-step:hover { background: rgba(37,99,235,0.07); }
+
+    .step-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: rgba(37,99,235,0.22);
+      display: block;
+      margin-bottom: 18px;
+      line-height: 1;
+    }
+
+    .process-step h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .process-step p { font-size: 0.87rem; color: var(--grey); line-height: 1.65; }
+
+    /* ── Contact ── */
+    #contact { background: var(--black); text-align: center; }
+
+    .contact-wrap {
+      max-width: 660px;
+      margin: 64px auto 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 60px 52px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--blue2), #60A5FA, var(--blue2), var(--blue));
+    }
+
+    .contact-wrap > p {
+      font-size: 1.05rem;
+      color: var(--grey);
+      line-height: 1.75;
+      margin-bottom: 44px;
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      padding: 20px 40px;
+      background: rgba(37,99,235,0.1);
+      border: 1px solid rgba(37,99,235,0.38);
+      border-radius: 10px;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .email-link:hover {
+      background: rgba(37,99,235,0.2);
+      border-color: var(--blue);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(37,99,235,0.28);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #030508;
+      border-top: 1px solid rgba(37,99,235,0.12);
+      padding: 64px 48px 32px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: var(--grey);
+      line-height: 1.75;
+      margin-top: 16px;
+      max-width: 300px;
+    }
+
+    .footer-col h5 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--grey);
+    }
+
+    /* ── Scroll animations ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    .stagger > * {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .stagger.visible > *:nth-child(1) { opacity:1; transform:translateY(0); transition-delay:0s; }
+    .stagger.visible > *:nth-child(2) { opacity:1; transform:translateY(0); transition-delay:.1s; }
+    .stagger.visible > *:nth-child(3) { opacity:1; transform:translateY(0); transition-delay:.2s; }
+    .stagger.visible > *:nth-child(4) { opacity:1; transform:translateY(0); transition-delay:.3s; }
+    .stagger.visible > *:nth-child(5) { opacity:1; transform:translateY(0); transition-delay:.4s; }
+    .stagger.visible > *:nth-child(6) { opacity:1; transform:translateY(0); transition-delay:.5s; }
+
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn { to { opacity:1; } }
+    @keyframes scrollPulse {
+      0%,100% { opacity:.4; transform:scaleY(1); }
+      50%      { opacity:.9; transform:scaleY(1.2); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      section { padding: 80px 24px; }
+      #navbar { padding: 18px 24px; }
+      #navbar.scrolled { padding: 12px 24px; }
+
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 0;
+        background: rgba(5,8,16,0.97);
+        backdrop-filter: blur(16px);
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        z-index: 999;
+      }
+      .nav-links.open a { font-size: 1.5rem; }
+      .hamburger { display: flex; }
+
+      #about { grid-template-columns: 1fr; gap: 40px; }
+      .about-visual { height: 360px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      #stats { grid-template-columns: repeat(2,1fr); padding: 56px 24px; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-step:first-child { border-radius: 14px 0 0 0; }
+      .process-step:last-child  { border-radius: 0 0 14px 0; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .contact-wrap { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Kog<span>netic</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#process">Proceso</a></li>
+      <li><a href="#contact" class="nav-cta">Hablar con un Experto</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="nodes" id="nodes"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">Agencia de Inteligencia Artificial</div>
+      <h1 class="hero-title">Tu negocio<br>en <em>piloto<br>automático</em></h1>
+      <p class="hero-sub">Automatizamos procesos, implementamos IA y creamos flujos de trabajo inteligentes para que tu empresa funcione sola mientras vos te enfocás en lo que importa.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">Ver Servicios</a>
+        <a href="#contact" class="btn-ghost">Contactarnos</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual reveal-left">
+      <div class="circuit-bg"></div>
+      <div class="about-icon-big">🤖</div>
+      <div class="about-badge">
+        <p>Especialistas en</p>
+        <strong>IA & Automatización</strong>
+      </div>
+    </div>
+    <div class="about-text reveal-right">
+      <div>
+        <p class="section-label">Quiénes somos</p>
+        <h2 class="section-title">Inteligencia<br>que trabaja<br>por vos</h2>
+        <p class="section-desc">
+          Somos Kognetic, una agencia especializada en Inteligencia Artificial. Diseñamos soluciones concretas que eliminan tareas repetitivas, conectan tus sistemas y hacen que tu negocio funcione de manera más eficiente — sin intervención humana constante.
+        </p>
+      </div>
+      <div class="about-pillars stagger">
+        <div class="pillar">
+          <div class="pillar-icon">⚡</div>
+          <div class="pillar-body">
+            <h4>Implementación Real</h4>
+            <p>No solo asesoramos: construimos. Cada solución que entregamos funciona desde el primer día.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🎯</div>
+          <div class="pillar-body">
+            <h4>A Medida de tu Negocio</h4>
+            <p>Analizamos tus procesos y construimos soluciones que se adaptan exactamente a tu operación.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📈</div>
+          <div class="pillar-body">
+            <h4>Resultados Medibles</h4>
+            <p>Ahorro de horas, reducción de errores y más ingresos. Resultados que se ven en números reales.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div id="stats" class="stagger">
+    <div class="stat">
+      <span class="stat-num" id="stat1">0%</span>
+      <span class="stat-label">Reducción de tareas manuales</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat2">0hs</span>
+      <span class="stat-label">Operación continua sin parar</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat3">0x</span>
+      <span class="stat-label">Productividad promedio</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat4">0</span>
+      <span class="stat-label">Intervención humana requerida</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="section-label reveal">Lo que hacemos</p>
+    <h2 class="section-title reveal">Nuestros Servicios</h2>
+    <p class="section-desc reveal">Soluciones de IA concretas para transformar cómo opera tu empresa.</p>
+    <div class="cards-grid stagger">
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>Automatización de Tareas</h3>
+        <p>Emails, seguimientos, reportes y cualquier proceso repetitivo — los automatizamos para que tu equipo se enfoque en lo que genera valor real.</p>
+        <a href="#contact" class="card-link">Consultá ahora →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>Chatbots & Asistentes IA</h3>
+        <p>Implementamos chatbots inteligentes que atienden clientes, responden preguntas y califican leads las 24 horas, los 7 días de la semana.</p>
+        <a href="#contact" class="card-link">Consultá ahora →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Mejora de Página Web</h3>
+        <p>Potenciamos tu sitio con IA: mejor experiencia de usuario, mayor velocidad y más conversión de visitantes en clientes reales.</p>
+        <a href="#contact" class="card-link">Consultá ahora →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>Flujos de Trabajo Inteligentes</h3>
+        <p>Diseñamos workflows automatizados que conectan tus herramientas y eliminan cuellos de botella que hoy consumen horas de trabajo manual.</p>
+        <a href="#contact" class="card-link">Consultá ahora →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔗</div>
+        <h3>Integración de Sistemas</h3>
+        <p>Conectamos tus CRMs, ERPs y plataformas para que todo fluya automáticamente — sin duplicar datos ni intervención humana.</p>
+        <a href="#contact" class="card-link">Consultá ahora →</a>
+      </div>
+      <div class="card card-cta">
+        <div class="card-icon">💬</div>
+        <h3>¿Tenés otra necesidad?</h3>
+        <p>Contanos tu caso. Analizamos tu negocio y diseñamos la solución de IA perfecta para tu situación específica, sin compromiso.</p>
+        <a href="#contact" class="card-link">Hablar con un experto →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <p class="section-label reveal">Cómo trabajamos</p>
+    <h2 class="section-title reveal">Nuestro Proceso</h2>
+    <p class="section-desc reveal">Un método probado para implementar IA en tu negocio sin fricciones.</p>
+    <div class="process-steps stagger">
+      <div class="process-step">
+        <span class="step-num">01</span>
+        <h4>Diagnóstico</h4>
+        <p>Analizamos tus procesos actuales, detectamos qué se puede automatizar y calculamos el impacto real en tu operación.</p>
+      </div>
+      <div class="process-step">
+        <span class="step-num">02</span>
+        <h4>Diseño</h4>
+        <p>Diseñamos la arquitectura de la solución, elegimos las herramientas correctas y definimos cada flujo de automatización.</p>
+      </div>
+      <div class="process-step">
+        <span class="step-num">03</span>
+        <h4>Implementación</h4>
+        <p>Construimos e integramos todo en tu entorno. Nos encargamos de cada detalle, vos solo aprobás los resultados.</p>
+      </div>
+      <div class="process-step">
+        <span class="step-num">04</span>
+        <h4>Optimización</h4>
+        <p>Monitoreamos el rendimiento y ajustamos continuamente para que la solución siempre funcione al máximo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label reveal">Empezá hoy</p>
+    <h2 class="section-title reveal">Transformá tu<br>Negocio con IA</h2>
+    <div class="contact-wrap reveal">
+      <p>Contanos en qué podemos ayudarte. Analizamos tu caso sin ningún costo y te mostramos exactamente cómo la Inteligencia Artificial puede transformar tu operación.</p>
+      <a href="mailto:kogneticagency@gmail.com" class="email-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,12 2,6"/>
+        </svg>
+        kogneticagency@gmail.com
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Kog<span>netic</span></a>
+        <p>Agencia de Inteligencia Artificial. Automatizamos procesos, implementamos chatbots y creamos flujos inteligentes para que tu negocio funcione sin fricción.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navegación</h5>
+        <ul>
+          <li><a href="#about">Nosotros</a></li>
+          <li><a href="#services">Servicios</a></li>
+          <li><a href="#process">Proceso</a></li>
+          <li><a href="#contact">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="#services">Automatización</a></li>
+          <li><a href="#services">Chatbots IA</a></li>
+          <li><a href="#services">Mejora Web</a></li>
+          <li><a href="#services">Integración</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Kognetic. Todos los derechos reservados.</span>
+      <span>Agencia de Inteligencia Artificial</span>
+    </div>
+  </footer>
+
+  <script>
+    /* Navbar */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* Hamburger */
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    /* Floating nodes */
+    const nodesEl = document.getElementById('nodes');
+    for (let i = 0; i < 22; i++) {
+      const n = document.createElement('div');
+      n.className = 'node';
+      const size = 3 + Math.random() * 5;
+      n.style.cssText = `
+        left:${Math.random()*100}%;
+        top:${Math.random()*100}%;
+        width:${size}px;
+        height:${size}px;
+        animation-duration:${4 + Math.random()*6}s;
+        animation-delay:${-Math.random()*8}s;
+      `;
+      nodesEl.appendChild(n);
+    }
+
+    /* Scroll reveal */
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* Stat counter */
+    const statsEl = document.getElementById('stats');
+    let done = false;
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !done) {
+        done = true;
+        count(document.getElementById('stat1'), 0, 80, 1800, v => v + '%');
+        count(document.getElementById('stat2'), 0, 24, 1600, v => v + 'hs');
+        count(document.getElementById('stat3'), 0, 3,  1400, v => v + 'x');
+        count(document.getElementById('stat4'), 0, 0,  800,  v => v.toString());
+      }
+    }, { threshold: 0.5 }).observe(statsEl);
+
+    function count(el, from, to, duration, fmt) {
+      let start = null;
+      const step = (ts) => {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(Math.round(from + eased * (to - from)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  </script>
+</body>
+</html>
